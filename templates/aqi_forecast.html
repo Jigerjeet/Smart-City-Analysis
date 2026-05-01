@@ -1,0 +1,84 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>AQI Forecast | Smart City Analytics</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+  <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+
+  <style>
+    .card { background:#fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 22px rgba(0,0,0,0.10); }
+    select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #d1d5db; }
+    .badge { display:inline-block; padding: 4px 10px; border-radius: 999px; background:#eef2ff; }
+  </style>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+  <div id="header-wrapper">
+    <header id="header" class="container">
+      <div id="logo">
+        <h1><a href="/">Smart City Analytics</a></h1>
+      </div>
+      <nav id="nav">
+        <ul>
+          <li><a href="/">Welcome</a></li>
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li class="current"><a href="/aqi-forecast">AQI Forecast</a></li>
+          <li><a href="/city-ranking">City Ranking</a></li>
+
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <div id="main-wrapper">
+    <div class="container">
+      <h2>AQI Forecast (Next 24 Hours)</h2>
+      <p class="badge">Predicted risk: <strong>{{ risk }}</strong></p>
+
+      <div class="row">
+        <div class="col-4 col-12-medium">
+          <div class="card">
+            <h3>Select City</h3>
+            <form method="get" action="/aqi-forecast">
+              <select name="city" onchange="this.form.submit()">
+                {% for c in cities %}
+                  <option value="{{ c }}" {% if c == selected_city %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+              </select>
+            </form>
+            <p style="margin-top:10px; opacity:0.75;">
+              Forecast uses lag-based ML model + last observed weather values.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-8 col-12-medium">
+          <div class="card">
+            <h3>{{ selected_city }}: Last 7 Days + Next 24h Forecast</h3>
+            <div id="forecastChart" style="height:460px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const fig = {{ forecast_fig | safe }};
+  Plotly.newPlot('forecastChart', fig.data, fig.layout, {displayModeBar:false, responsive:true});
+</script>
+
+<script src="{{ url_for('static', filename='assets/js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.dropotron.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/browser.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/breakpoints.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/util.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+</html>

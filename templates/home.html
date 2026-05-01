@@ -1,0 +1,307 @@
+<!DOCTYPE HTML>
+
+<html>
+	<head>
+		<title>Smart City Big Data Analytics | Welcome</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+		<!-- ✅ Flask static CSS -->
+		<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+	</head>
+	<body class="is-preload homepage">
+		<div id="page-wrapper">
+
+			<!-- Header -->
+			<div id="header-wrapper">
+				<header id="header" class="container">
+
+					<!-- Logo -->
+					<div id="logo">
+						<h1><a href="{{ url_for('home') }}">Smart City Analytics</a></h1><br>
+						<span>Big Data Dashboard for 100 Indian Cities</span>
+					</div>
+
+					<!-- Nav -->
+					<nav id="nav">
+						<ul>
+							<li class="current"><a href="{{ url_for('home') }}">Welcome</a></li>
+							<li>
+								<a href="{{ url_for('dashboard')}}">Dashboards</a>
+							</li>
+							<li><a href="{{ url_for('aqi_forecast')}}">Aqi-Forecast</a></li>
+							<li><a href="{{ url_for('city_ranking')}}">City-Ranking</a></li>
+
+
+						</ul>
+					</nav>
+
+				</header>
+			</div>
+
+			<!-- Banner -->
+			<div id="banner-wrapper">
+				<div id="banner" class="box container">
+					<div class="row">
+						<div class="col-7 col-12-medium">
+							<h2>Smart City Big Data Analytics Platform</h2>
+							<p>
+								A multi-domain dashboard system to analyze <strong>air quality</strong>, <strong>traffic</strong>,
+								<strong>water & waste</strong>, <strong>citizen grievances</strong>, and <strong>Smart City Mission projects</strong>
+								across <strong>100 Indian cities</strong>.
+							</p>
+							<p style="margin-top: 0.75rem;">
+								Use this platform to explore trends, compare cities, detect hotspots, track performance KPIs,
+								and generate data-driven insights for better urban governance.
+							</p>
+						</div>
+						<div class="col-5 col-12-medium">
+							<ul>
+								<li><a href="{{ url_for('dashboard')}}" class="button large icon solid fa-arrow-circle-right">Explore Dashboards</a></li>
+								<li><a href="{{ url_for('datasets')}}" class="button alt large icon solid fa-database">View Datasets</a></li>
+							</ul>
+							<div class="box" style="margin-top: 1rem;">
+								<strong>Quick Highlights</strong>
+								<ul style="margin: 0.75rem 0 0 1rem;">
+									<li>100 Cities • Multi-page dashboards</li>
+									<li>Hourly AQI + Weather (90 days)</li>
+									<li>15-min Traffic analytics (30 days)</li>
+									<li>200K Grievance tickets (2025)</li>
+									<li>8K+ Smart City projects tracked</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Features -->
+			<div id="features-wrapper">
+				<div class="container">
+					<div class="row">
+						<div class="col-4 col-12-medium">
+
+							<!-- Box -->
+							<section class="box feature">
+								<a href="/aqi-weather" class="image featured">
+									<img src="{{ url_for('static', filename='images/Screenshot 2026-01-25 215242.png') }}" alt="AQI & Weather Dashboard" />
+								</a>
+								<div class="inner">
+									<header>
+										<h2>AQI & Weather Impact</h2>
+										<p>Hourly pollution trends + weather correlation</p>
+									</header>
+									<p>
+										Analyze AQI, PM2.5, PM10, NO2 with temperature, humidity, wind and rain impact.
+										Identify high-risk hours and compare cities.
+									</p>
+								</div>
+							</section>
+
+						</div>
+						<div class="col-4 col-12-medium">
+
+							<!-- Box -->
+							<section class="box feature">
+								<a href="/traffic-mobility" class="image featured">
+									<img src="{{ url_for('static', filename='images/Screenshot 2026-01-25 215752.png') }}" alt="Traffic & Mobility Dashboard" />
+								</a>
+								<div class="inner">
+									<header>
+										<h2>Traffic & Mobility</h2>
+										<p>Congestion patterns, speed trends, incident signals</p>
+									</header>
+									<p>
+										Explore 15-minute mobility signals: congestion index, average speed, road types,
+										incidents and accidents to find peak-hour hotspots.
+									</p>
+								</div>
+							</section>
+
+						</div>
+						<div class="col-4 col-12-medium">
+
+							<!-- Box -->
+							<section class="box feature">
+								<a href="/grievance-service" class="image featured">
+									<img src="{{ url_for('static', filename='images/Screenshot 2026-01-25 215950.png') }}" alt="Governance & Projects Dashboard" />
+								</a>
+								<div class="inner">
+									<header>
+										<h2>Governance & Projects</h2>
+										<p>Complaints SLA + Smart City project progress tracking</p>
+									</header>
+									<p>
+										Measure service delivery: grievance trends, SLA breaches, resolution time, and
+										project completion, delays and budget utilization across sectors.
+									</p>
+								</div>
+							</section>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Main -->
+			<div id="main-wrapper">
+				<div class="container">
+					<div class="row gtr-200">
+						<div class="col-4 col-12-medium">
+
+							<!-- Sidebar -->
+							<div id="sidebar">
+
+								<section class="widget">
+									<h3>What You Can Do Here</h3>
+									<ul class="style2">
+										<li>Compare cities by AQI, congestion, and governance KPIs</li>
+										<li>Spot peak-hour pollution and traffic hotspots</li>
+										<li>Track complaint SLA compliance by department</li>
+										<li>Monitor Smart City Mission project progress and delays</li>
+										<li>Download/Export insights for reports</li>
+									</ul>
+									</section>
+
+								<section class="widget">
+									<h3>Dataset Summary</h3>
+									<ul class="style2">
+										<li><strong>City Master:</strong> 100 cities + region + population</li>
+										<li><strong>AQI & Weather:</strong> 216K hourly records</li>
+										<li><strong>Traffic:</strong> 288K 15-min records</li>
+										<li><strong>Grievances:</strong> 200K complaint tickets</li>
+										<li><strong>Projects:</strong> 8K+ Smart city projects</li>
+									</ul>
+									<a href="{{ url_for('datasets')}}" class="button icon solid fa-database">Open Datasets</a>
+								</section>
+
+							</div>
+
+						</div>
+						<div class="col-8 col-12-medium imp-medium">
+
+							<!-- Content -->
+							<div id="content">
+								<section class="last">
+									<h2>About the Project</h2>
+									<p>
+										This Smart City Big Data Analytics project is designed to showcase how cities can use
+										<strong>data-driven decision making</strong> to improve quality of life.
+										It consolidates multiple urban domains into a single platform and provides
+										interactive dashboards to identify patterns, risks, and opportunities.
+									</p>
+
+									<h3>Modules Covered</h3>
+									<ul>
+										<li><strong>Air Quality & Weather Impact:</strong> pollution trends and weather correlation</li>
+										<li><strong>Mobility & Traffic Analytics:</strong> congestion, speed, incidents, and accidents</li>
+										<li><strong>Citizen Grievance & Service Delivery:</strong> department performance and SLA compliance</li>
+										<li><strong>Smart City Mission Project Progress:</strong> project status, budgets, delays, and sectors</li>
+									</ul>
+
+									<h3>Tech Stack (suggested)</h3>
+									<ul>
+										<li><strong>Backend:</strong> Python (FastAPI/Flask)</li>
+										<li><strong>Analytics:</strong> pandas / polars / scikit-learn</li>
+										<li><strong>Visualization:</strong> Plotly / Dash or Streamlit</li>
+										<li><strong>Storage:</strong> CSV/Parquet, PostgreSQL (optional)</li>
+									</ul>
+
+									<p>
+										ML forecasting (AQI prediction),
+										real-time ingestion, or ward-level datasets.
+									</p>
+
+									<a href="{{ url_for('dashboard')}}" class="button icon solid fa-arrow-circle-right">Start Exploring</a>
+								</section>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Footer -->
+			<div id="footer-wrapper">
+				<footer id="footer" class="container">
+					<div class="row">
+						<div class="col-3 col-6-medium col-12-small">
+
+							<section class="widget links">
+								<h3>Dashboards</h3>
+								<ul class="style2">
+									<li><a >City Overview</a></li>
+									<li><a >AQI & Weather</a></li>
+									<li><a >Traffic & Mobility</a></li>
+									<li><a >Citizen Grievance</a></li>
+									<li><a >Project Tracker</a></li>
+								</ul>
+							</section>
+
+						</div>
+						<div class="col-3 col-6-medium col-12-small">
+
+							<section class="widget links">
+								<h3>Project</h3>
+								<ul class="style2">
+									<li><a href="{{ url_for('datasets')}}">Datasets</a></li>
+								</ul>
+							</section>
+
+						</div>
+						<div class="col-3 col-6-medium col-12-small">
+
+							<section class="widget links">
+								<h3>Key Topics</h3>
+
+									<li><a >Environment</a></li>
+									<li><a>Mobility</a></li>
+									<li><a >Governance</a></li>
+									<li><a >Infrastructure</a></li>
+									<li><a >City Rankings</a></li>
+								</ul>
+							</section>
+
+						</div>
+						<div class="col-3 col-6-medium col-12-small">
+
+							<section class="widget contact last">
+								<h3>Contact</h3>
+								<ul>
+									<li><a href="https://github.com/Jigerjeet" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="https://www.linkedin.com/in/jiger-jeet-singh-6a1887287" class="icon brands faz fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+								</ul>
+								<p>
+									Smart City Big Data Analytics<br />
+									100 Indian Cities Dashboard Demo<br />
+									Email:singhjigerjeet039@gmail.com
+								</p>
+							</section>
+
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-12">
+							<div id="copyright">
+								<ul class="menu">
+									<li>&copy; Smart City Analytics. All rights reserved</li>
+									<li>Design: Jiger jeet singh</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</footer>
+			</div>
+
+		</div>
+
+		<!-- ✅ Flask static JS -->
+		<script src="{{ url_for('static', filename='assets/js/jquery.min.js') }}"></script>
+		<script src="{{ url_for('static', filename='assets/js/jquery.dropotron.min.js') }}"></script>
+		<script src="{{ url_for('static', filename='assets/js/browser.min.js') }}"></script>
+		<script src="{{ url_for('static', filename='assets/js/breakpoints.min.js') }}"></script>
+		<script src="{{ url_for('static', filename='assets/js/util.js') }}"></script>
+		<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+	</body>
+</html>

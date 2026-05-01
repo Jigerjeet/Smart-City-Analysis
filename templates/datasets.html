@@ -1,0 +1,110 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>Datasets | Smart City Big Data Analytics</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+
+  <style>
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      margin-bottom: 20px;
+    }
+    .dataset-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .meta {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      margin-top: 4px;
+    }
+    .download-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #4f46e5;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .download-btn:hover {
+      background: #4338ca;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+
+<body class="is-preload">
+<div id="page-wrapper">
+
+  <!-- Header -->
+  <div id="header-wrapper">
+    <header id="header" class="container">
+      <div id="logo">
+        <h1><a href="/">Smart City Analytics</a></h1>
+      </div>
+      <nav id="nav">
+        <ul>
+          <li><a href="/">Welcome</a></li>
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li><a href="/aqi-forecast">AQI Forecast</a></li>
+          <li><a href="/city-ranking">City Ranking</a></li>
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <!-- Main -->
+  <div id="main-wrapper">
+    <div class="container">
+
+      <h2>Datasets Used in This Project</h2>
+      <p>
+        The following datasets were used to build the Smart City Big Data Analytics platform.
+        These files can be downloaded for analysis, replication, and academic evaluation.
+      </p>
+
+      {% for d in datasets %}
+      <div class="card">
+        <div class="dataset-title">{{ d.title }}</div>
+        <p>{{ d.description }}</p>
+
+        <div class="meta">
+          <span class="badge">{{ d.records }}</span>
+          <span class="badge">{{ d.time_range }}</span>
+        </div>
+
+        <a href="/download/{{ d.file }}" class="download-btn">
+          ⬇ Download {{ d.file }}
+        </a>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='assets/js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.dropotron.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/browser.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/breakpoints.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/util.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+</html>

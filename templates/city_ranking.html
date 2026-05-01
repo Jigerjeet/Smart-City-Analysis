@@ -1,0 +1,106 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>City Ranking | Smart City Analytics</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+  <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+
+  <style>
+    .card { background:#fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 22px rgba(0,0,0,0.10); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; font-size: 0.95rem; }
+    th { background: #f8fafc; }
+    .badge { display:inline-block; padding: 4px 10px; border-radius: 999px; background:#eef2ff; }
+  </style>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+  <div id="header-wrapper">
+    <header id="header" class="container">
+      <div id="logo">
+        <h1><a href="/">Smart City Analytics</a></h1>
+      </div>
+      <nav id="nav">
+        <ul>
+          <li><a href="/">Welcome</a></li>
+          <li><a href="/dashboard">Dashboard</a></li>
+
+          <li><a href="/aqi-forecast">AQI Forecast</a></li>
+          <li class="current"><a href="/city-ranking">City Ranking</a></li>
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <div id="main-wrapper">
+    <div class="container">
+      <h2>City Health Ranking (ML Score)</h2>
+      <p class="badge">Score uses AQI + Traffic + SLA + Project completion (normalized & weighted).</p>
+
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <h3>Top Cities Chart</h3>
+            <div id="rankChart" style="height:420px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 14px;">
+        <div class="col-12">
+          <div class="card">
+            <h3>Top {{ top_n }} Cities</h3>
+            <div style="overflow:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>City</th>
+                    <th>Health Score</th>
+                    <th>Avg AQI</th>
+                    <th>Avg Congestion</th>
+                    <th>SLA Breach %</th>
+                    <th>Project Completion %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for r in table_rows %}
+                  <tr>
+                    <td>{{ r.rank }}</td>
+                    <td><strong>{{ r.city }}</strong></td>
+                    <td>{{ (r.health_score*100) | round(1) }}</td>
+                    <td>{{ r.avg_aqi | round(1) }}</td>
+                    <td>{{ r.avg_congestion | round(3) }}</td>
+                    <td>{{ r.sla_breach_pct | round(2) }}</td>
+                    <td>{{ r.project_completion_pct | round(2) }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const fig = {{ rank_fig | safe }};
+  Plotly.newPlot('rankChart', fig.data, fig.layout, {displayModeBar:false, responsive:true});
+</script>
+
+<script src="{{ url_for('static', filename='assets/js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.dropotron.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/browser.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/breakpoints.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/util.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+</html>

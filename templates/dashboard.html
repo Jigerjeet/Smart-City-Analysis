@@ -1,0 +1,180 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>Smart City Analytics | Dashboard</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+
+  <!-- Plotly CDN (for charts) -->
+  <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+
+  <style>
+    /* KPI cards (simple, clean) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
+    .kpi-card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 22px rgba(0,0,0,0.10); }
+    .kpi-title { font-size: 0.9rem; margin: 0 0 6px 0; opacity: 0.8; }
+    .kpi-value { font-size: 1.6rem; font-weight: 800; margin: 0; }
+    .kpi-sub { margin: 6px 0 0 0; font-size: 0.9rem; opacity: 0.75; }
+    .chart-box { background:#fff; border-radius: 12px; padding: 10px; box-shadow: 0 10px 22px rgba(0,0,0,0.10); }
+    .chart-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin-top: 14px; }
+    .filter-box { background:#fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 22px rgba(0,0,0,0.10); }
+    select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #d1d5db; }
+  </style>
+</head>
+
+<body class="is-preload">
+<div id="page-wrapper">
+
+  <!-- Header -->
+  <div id="header-wrapper">
+    <header id="header" class="container">
+
+      <div id="logo">
+        <h1><a href="{{ url_for('home') }}">Smart City Analytics</a></h1><br>
+        <span>Dashboard (100 Indian Cities)</span>
+      </div>
+
+      <nav id="nav">
+        <ul>
+          <li><a href="{{ url_for('home') }}">Welcome</a></li>
+          <li class="current"><a href="/dashboard">Dashboard</a></li>
+          <li><a href="{{ url_for('aqi_forecast')}}">Aqi-Forecast</a></li>
+          <li><a href="{{ url_for('city_ranking')}}">City-Ranking</a></li>
+        </ul>
+      </nav>
+
+    </header>
+  </div>
+
+  <!-- Main -->
+  <div id="main-wrapper">
+    <div class="container">
+
+      <div class="row">
+        <div class="col-12">
+          <h2 style="margin-bottom: 0.5rem;">City Command Dashboard</h2>
+          <p style="margin-top: 0;">
+            Select a city to view environment, mobility, governance and Smart City Mission progress insights.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="row">
+        <div class="col-12">
+          <div class="filter-box">
+            <form method="get" action="/dashboard">
+              <label><strong>Select City</strong></label>
+              <select name="city" onchange="this.form.submit()">
+                {% for c in cities %}
+                  <option value="{{ c }}" {% if c == selected_city %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+              </select>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-title">Latest AQI</p>
+          <p class="kpi-value">{{ latest_aqi }}</p>
+          <p class="kpi-sub">Daily environment snapshot</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="kpi-title">Avg Congestion</p>
+          <p class="kpi-value">{{ avg_cong }}</p>
+          <p class="kpi-sub">Traffic density indicator</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="kpi-title">Avg Speed (km/h)</p>
+          <p class="kpi-value">{{ avg_speed }}</p>
+          <p class="kpi-sub">Mobility efficiency</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="kpi-title">Complaints (2025)</p>
+          <p class="kpi-value">{{ total_complaints }}</p>
+          <p class="kpi-sub">SLA Breach: {{ sla_breach_pct }}%</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="kpi-title">Projects (Total)</p>
+          <p class="kpi-value">{{ projects_total }}</p>
+          <p class="kpi-sub">Completion: {{ completion_pct }}%</p>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h3 style="margin: 8px 10px;">AQI Trend (Daily Avg)</h3>
+          <div id="aqiChart" style="height:360px;"></div>
+        </div>
+
+        <div class="chart-box">
+          <h3 style="margin: 8px 10px;">Traffic Congestion Trend (Daily Avg)</h3>
+          <div id="trafficChart" style="height:360px;"></div>
+        </div>
+
+        <div class="chart-box">
+          <h3 style="margin: 8px 10px;">Complaints by Department (Top 10)</h3>
+          <div id="grievChart" style="height:360px;"></div>
+        </div>
+
+        <div class="chart-box">
+          <h3 style="margin: 8px 10px;">Smart City Projects Status</h3>
+          <div id="projChart" style="height:360px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div id="footer-wrapper">
+    <footer id="footer" class="container">
+      <div class="row">
+        <div class="col-12">
+          <div id="copyright">
+            <ul class="menu">
+              <li>&copy; Smart City Analytics</li>
+              <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</div>
+
+<!-- Plotly render -->
+<script>
+  const aqiFig = {{ aqi_fig | safe }};
+  Plotly.newPlot('aqiChart', aqiFig.data, aqiFig.layout, {displayModeBar: false, responsive: true});
+
+  const trafficFig = {{ traffic_fig | safe }};
+  Plotly.newPlot('trafficChart', trafficFig.data, trafficFig.layout, {displayModeBar: false, responsive: true});
+
+  const grievFig = {{ griev_fig | safe }};
+  Plotly.newPlot('grievChart', grievFig.data, grievFig.layout, {displayModeBar: false, responsive: true});
+
+  const projFig = {{ proj_fig | safe }};
+  Plotly.newPlot('projChart', projFig.data, projFig.layout, {displayModeBar: false, responsive: true});
+</script>
+
+<!-- Verti scripts -->
+<script src="{{ url_for('static', filename='assets/js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.dropotron.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/browser.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/breakpoints.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/util.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+</html>
