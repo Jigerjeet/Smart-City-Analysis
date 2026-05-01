@@ -81,3 +81,6 @@ python app.py
 
 The app starts PySpark on startup, loads all datasets, trains the AQI model (if not cached), then launches Flask on http://127.0.0.1:5000.
 
+
+https://github.com/user-attachments/assets/fd5d8a50-1f38-4abb-97db-0e348b80b00d
+
